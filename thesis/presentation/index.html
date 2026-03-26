@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formal Verification of Questionnaire Logic</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reset.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+    <link rel="stylesheet" href="elte.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/monokai.css">
+    <script>
+      // Cache-bust local assets (bypasses CloudFlare + browser cache)
+      const v = Date.now();
+      document.querySelector('link[href="elte.css"]').href = `elte.css?v=${v}`;
+    </script>
+  </head>
+  <body>
+    <!-- Fixed header for slide titles (outside .slides to avoid transform issues) -->
+    <div id="slide-header"></div>
+
+    <div class="reveal">
+      <div class="slides">
+        <section data-markdown="slides.md"
+                 data-separator="^---$"
+                 data-separator-vertical="^--$"
+                 data-separator-notes="^Note:">
+        </section>
+      </div>
+    </div>
+    <script>
+      // Cache-bust slides.md (must run before Reveal.js loads)
+      document.querySelector('[data-markdown]').dataset.markdown = `slides.md?v=${Date.now()}`;
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/markdown/markdown.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/highlight/highlight.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/notes/notes.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/plugin/math/math.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+    <script>
+      Reveal.initialize({
+        hash: true,
+        slideNumber: true,
+        transition: 'slide',
+        plugins: [ RevealMarkdown, RevealHighlight, RevealNotes, RevealMath.KaTeX ]
+      });
+
+      // Update fixed header with current slide's h2 title
+      function updateSlideHeader() {
+        const currentSlide = Reveal.getCurrentSlide();
+        const header = document.getElementById('slide-header');
+        const h2 = currentSlide ? currentSlide.querySelector('h2') : null;
+        header.textContent = h2 ? h2.textContent : '';
+        // Hide h2 in slide since it's shown in header
+        if (h2) h2.style.visibility = 'hidden';
+      }
+
+      Reveal.on('slidechanged', updateSlideHeader);
+      Reveal.on('ready', updateSlideHeader);
+
+      // Initialize Mermaid after Reveal.js is ready
+      Reveal.on('ready', () => {
+        mermaid.initialize({ startOnLoad: false, theme: 'default' });
+        mermaid.run();
+      });
+    </script>
+  </body>
+</html>
